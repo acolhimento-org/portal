@@ -1,16 +1,16 @@
 [
  {
   "source": "cnes",
-  "started_at": "2026-11-23T20:50:41Z",
-  "finished_at": "2026-11-23T20:50:45Z",
-  "record_count": 200,
+  "started_at": "2026-11-30T21:55:45Z",
+  "finished_at": "2026-11-30T21:56:36Z",
+  "record_count": 3679,
   "status": "ok",
   "notes": null
  },
  {
   "source": "na_bmlt",
-  "started_at": "2026-11-23T20:50:45Z",
-  "finished_at": "2026-11-23T20:50:49Z",
+  "started_at": "2026-11-30T21:56:36Z",
+  "finished_at": "2026-11-30T21:56:40Z",
   "record_count": 2180,
   "status": "ok",
   "notes": null
