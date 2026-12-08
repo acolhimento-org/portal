@@ -31,7 +31,12 @@ jobs:
       # - name: Enviar snapshots ao R2
       #   run: npx wrangler r2 object put ...
 
+      # Roda mesmo se o pipeline falhou: quando uma fonte cai, o run.py mantem
+      # os dados anteriores dela e grava as outras fontes normalmente. Assim o
+      # NA continua atualizando mesmo com o CNES fora do ar. O job segue marcado
+      # como falho (o passo anterior falhou), entao o aviso por e-mail continua.
       - name: Commitar dados atualizados
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "acolhimento-bot"
           git config user.email "contato@acolhimento.org"

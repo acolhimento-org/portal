@@ -21,6 +21,11 @@ API_URL = "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos"
 TIPO_CAPS = 70
 PAGE_SIZE = 20
 
+# Espera (segundos) antes de cada nova tentativa de uma pagina. A API do
+# Ministerio cai ou recusa conexao por alguns minutos de vez em quando
+# (falhas em 26/10/2026 e 07/12/2026); ~2 min de folga cobre esses soluços.
+RETRY_WAITS = (5, 15, 30, 60)
+
 # "AD" isolado ou colado ao nivel (ADI, ADII, ADIII, ADIV), alem de mencoes a alcool/drogas
 RE_AD = re.compile(r"\bAD(?:I{1,3}|IV)?\b|ALCOOL|ÁLCOOL|DROGAS", re.IGNORECASE)
 RE_CAPS = re.compile(r"\bCAPS\b|PSICOSSOCIAL|\bCAPSI\b|\bCAPS1\b|\bCAPS2\b|\bCAPS3\b", re.IGNORECASE)
@@ -52,7 +57,8 @@ def classify(nome_fantasia: str) -> str:
     return "raps_outro"
 
 
-def fetch_raw(session: requests.Session | None = None, max_pages: int = 500) -> list[dict]:
+def fetch_raw(session: requests.Session | None = None, max_pages: int = 500,
+              retry_waits: tuple[int, ...] = RETRY_WAITS) -> list[dict]:
     """Percorre a paginação da API até esgotar os registros de tipo 70.
 
     status=1 e essencial: sem ele a API devolve tambem unidades DESATIVADAS
@@ -64,7 +70,7 @@ def fetch_raw(session: requests.Session | None = None, max_pages: int = 500) -> 
     records: list[dict] = []
     for page in range(max_pages):
         offset = page * PAGE_SIZE
-        for attempt in range(3):
+        for attempt in range(len(retry_waits) + 1):
             try:
                 resp = session.get(
                     API_URL,
@@ -74,10 +80,13 @@ def fetch_raw(session: requests.Session | None = None, max_pages: int = 500) -> 
                 )
                 resp.raise_for_status()
                 break
-            except requests.RequestException:
-                if attempt == 2:
+            except requests.RequestException as exc:
+                if attempt == len(retry_waits):
                     raise
-                time.sleep(2 * (attempt + 1))
+                wait = retry_waits[attempt]
+                print(f"[cnes] offset {offset}: {type(exc).__name__}, "
+                      f"nova tentativa em {wait}s", file=sys.stderr)
+                time.sleep(wait)
         batch = resp.json().get("estabelecimentos", [])
         records.extend(batch)
         if len(batch) < PAGE_SIZE:
