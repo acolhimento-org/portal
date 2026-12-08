@@ -1,17 +1,17 @@
 [
  {
   "source": "cnes",
-  "started_at": "2026-11-30T21:55:45Z",
-  "finished_at": "2026-11-30T21:56:36Z",
-  "record_count": 3679,
-  "status": "ok",
-  "notes": null
+  "started_at": "2026-12-08T01:14:31Z",
+  "finished_at": "2026-12-08T01:16:23Z",
+  "record_count": 0,
+  "status": "error",
+  "notes": "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py\", line 239, in _new_conn\n    sock = connection.create_connection(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/connection.py\", line 85, in create_connection\n    raise err\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/connection.py\", line 73, in create_connection\n    sock.connect(sa)\nConnectionRefusedError: [Errno 111] Connection refused\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 494, in _make_request\n    raise new_e\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 470, in _make_request\n    self._validate_conn(conn)\nurllib3.exceptions.NewConnectionError: HTTPSConnection(host='apidadosabertos.saude.gov.br', port=443): Failed to establish a new connection: [Errno 111] Connection refused\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py\", line 696, in send\n    resp = conn.urlopen(\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py\", line 555, in increment\n    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nurllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='apidadosabertos.saude.gov.br', port=443): Max retries exceeded with url: /cnes/estabelecimentos?codigo_tipo_unidade=70&status=1&limit=20&offset=0 (Caused by NewConnectionError(\"HTTPSConnection(host='apidadosabertos.saude.gov.br', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/portal/portal/pipeline/run.py\", line 78, in main\n    services = COLLECTORS[source](munis)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/portal/portal/pipeline/run.py\", line 43, in collect_cnes\n    raw = cnes.fetch_raw()\n          ^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/portal/portal/pipeline/connectors/cnes.py\", line 75, in fetch_raw\n    resp = session.get(\n           ^^^^^^^^^^^^\nrequests.exceptions.ConnectionError: HTTPSConnectionPool(host='apidadosabertos.saude.gov.br', port=443): Max retries exceeded with url: /cnes/estabelecimentos?codigo_tipo_unidade=70&status=1&limit=20&offset=0 (Caused by NewConnectionError(\"HTTPSConnection(host='apidadosabertos.saude.gov.br', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))\n"
  },
  {
   "source": "na_bmlt",
-  "started_at": "2026-11-30T21:56:36Z",
-  "finished_at": "2026-11-30T21:56:40Z",
-  "record_count": 2180,
+  "started_at": "2026-12-08T01:16:23Z",
+  "finished_at": "2026-12-08T01:16:28Z",
+  "record_count": 2175,
   "status": "ok",
   "notes": null
  }
